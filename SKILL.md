@@ -22,7 +22,7 @@ state the audience at the top of each page and adjust depth.
 
 ## Workflow
 
-Follow these steps in order. Do not skip step 1 or step 7.
+Follow these steps in order. Do not skip step 1, step 7 or step 8.
 
 ### 1. Gather facts from sources of truth
 
@@ -34,7 +34,11 @@ Before writing prose, build a fact list. Each fact has a source.
 - Record each fact with its source as a relative path, a URL or "stated by <person>".
 - Ask the user for what code cannot tell you: purpose, owners, users, the reasons
   behind design choices, known pain points, and what newcomers usually get wrong.
-  Ask these together, in one message.
+  Ask these together, in one message, before you draft. If the user does not
+  answer yet, continue and keep the questions for step 8.
+- Record each open question and ambiguity in the fact list as you find it:
+  a gap, two sources that disagree, a decision that the config does not show,
+  or a name or statement that has two possible meanings.
 - Do not fill gaps from general knowledge of how such systems are "usually" built.
   A gap stays a gap until it is confirmed.
 
@@ -91,8 +95,40 @@ Follow `references/verification.md`:
 Report to the user what was verified, what is marked unverified, and which
 questions the reader test could not answer.
 
+### 8. Resolve open questions with the user
+
+Do not call the docs done, and do not publish them, until the user sees all open
+questions. Collect them from:
+
+- every `Unverified` marker in the draft,
+- every contradiction between sources (for example, a decision record that the
+  config does not implement),
+- every ambiguity: a name, a term or a statement that has two possible meanings,
+- every reader-test question that only the user or the team can answer.
+
+Ask them in one message. Number each question and give:
+
+- the question, in one sentence,
+- the page and section that it affects,
+- what you found so far, with sources,
+- possible answers, when you can see them, and the one you recommend.
+
+If your environment has a tool for structured questions to the user, use it.
+
+When the user answers:
+
+1. Add each answer to the fact list with the source "stated by <person>, <date>".
+2. Replace the `Unverified` marker or the ambiguous text with the confirmed fact.
+3. Run the claim check again on the changed statements. If an answer changes
+   the structure or a procedure, run the reader test again with a new tester.
+
+If the user does not know an answer, keep the `Unverified` marker and add who
+can know it. Publish with open markers only when the user says so.
+
 ## Rules that always apply
 
+- **Ask, do not guess.** When sources disagree or a statement has two possible
+  meanings, do not choose one. Write down the question and ask the user (step 8).
 - **Never invent facts.** Mark anything unconfirmed visibly, on its own line:
   `> **Unverified:** <claim>. Source needed: <what would confirm it>.`
   This marker renders everywhere and is easy to find with grep.

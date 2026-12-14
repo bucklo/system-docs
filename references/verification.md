@@ -79,7 +79,7 @@ answer is worse than "NOT ANSWERED": it means the docs mislead. Fix those first.
 
 Fix the gaps, then run the test again with a **new** tester. Stop when it passes
 or when the remaining gaps need information only the user has. In that case,
-list those questions for the user.
+ask the user those questions (SKILL.md step 8).
 
 ## 3. Report to the user
 
@@ -88,6 +88,8 @@ End with a short report:
 - Pages written or changed.
 - Claims: number confirmed, number marked Unverified (list them).
 - Reader test: pass or fail, and questions not answered.
-- Questions only the user or the team can answer.
+- Questions only the user or the team can answer, asked as SKILL.md step 8
+  describes. The docs are done only when the user answers them or tells you
+  to publish with the `Unverified` markers.
 - Suggested re-verification trigger, for example "re-run the reader test when
   the hub cluster is upgraded or a new tenant type is added."
